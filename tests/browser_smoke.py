@@ -74,6 +74,13 @@ def main():
                 page.locator('#shortcuts').get_by_text('Missing coordinates').click()
                 assert '0 mapped' in page.locator('#count').inner_text()
                 assert page.locator('#recordlist button').count()>0
+                page.route('**/spillledger/data/places.json',lambda route:route.fulfill(json={
+                    'retrieved':'2026-12-04','report':'2023–24','incidents':[
+                        {'region':'NS','place':'Lunenburg','name':'Test vessel','date':'2021-02-08','key':'fixture'}]}))
+                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/?region=NS&id=00012632#detail")
+                page.locator('.marine-context').wait_for()
+                assert 'Test vessel' in page.locator('.marine-context').inner_text()
+                assert 'site=00012632' in page.locator('.marine-context a').first.get_attribute('href')
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: map, filters, record links, CSV and mobile layout")

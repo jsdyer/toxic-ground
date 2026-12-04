@@ -5,6 +5,8 @@
 Explore federal inventory records across all ten provinces and three territories. Browse regional guides or [search all of Canada](https://coolcode.ca/toxic-ground/?region=all#filters).
 
 <!-- coolcode:guide -->
+Use the marine claims comparison to see where Spill Ledger and the federal inventory name the same place. A matching site links back to the relevant cases, with partial location matches labelled separately. The records do not establish a common cause.
+
 Open Port Hope to see how spending changed while the reported management step stayed the same. At Giant Mine in Yellowknife, compare the recorded contaminants by medium. Choose a regional guide for local examples or search all of Canada. The annual chart combines reporting organizations and the table preserves their individual rows.
 <!-- /coolcode:guide -->
 
@@ -23,6 +25,12 @@ The unit is one federal site ID. Search names, municipalities, IDs, contaminants
 The spending chart sums available fields within each fiscal year in nominal CAD. An asterisk marks a partial year total with at least one blank amount. Missing fiscal years are omitted. Each chart uses its own scale. Compare values using the labels.
 
 Search, filter and download every matching record. The address includes filters and the selected ID. Use Link to this site for a direct record URL without the other filters. The local Natural Earth backdrop and zoomable point groups work from the deployed files. The optional street-map switch requests tiles from OpenStreetMap. Sources without coordinates still appear in the list and export.
+
+## Marine cases in the same area
+
+[Compare shared places](https://coolcode.ca/spillledger/shared-places/) or open [Railway Wharf in Lunenburg](https://coolcode.ca/toxic-ground/?region=NS&id=00012632#detail). The selected site links to marine compensation cases that name its region and locality. Full place labels ignore differences in case, accents, apostrophes and spacing. A separately labelled match can use the final part of a longer location after a comma. A shared label does not establish proximity or identify the source, timing or cost of contamination.
+
+The build publishes `data/places.json` with counts by reported place and region. The browser reads Spill Ledger’s public place index from the same origin. If the other tool is unavailable, site records still open. The comparison link carries the selected public site ID and place to keep that record visible. The Fund report covers a different population and period from the inventory. Keep compensation and site spending separate.
 
 ## Sources and verification
 

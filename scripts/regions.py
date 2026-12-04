@@ -22,9 +22,12 @@ def build_regions(stage):
     urls=[BASE]
     cards=[]
     regions=[]
+    places=[]
     for code,stats in sorted(meta['regions'].items(),key=lambda pair:pair[1]['name']):
         name=stats['name']
         rows=json.loads((stage/'data'/(code+'.json')).read_text())
+        for place,count in sorted(Counter(r['place'] for r in rows if r['place']).items()):
+            places.append(dict(region=code,place=place,count=count))
         directory='regions/'+code.lower()+'/'
         url=BASE+directory
         urls.append(url)
@@ -60,6 +63,7 @@ def build_regions(stage):
 <div class="mast"><p>TOXIC GROUND / FEDERAL INVENTORY</p><h1>{h(title)}</h1><p>{h(description)}</p></div></header>
 <main class="regional"><p>Retrieved {meta['retrieved']} · {stats['mapped']:,} with coordinates · {len(rows)-stats['mapped']:,} without coordinates</p>
 <p>{explore('Open the '+name+' map and full list')} · {explore('Browse long reporting histories',extra='trend')} · {explore('Sort by reported spending',order='spending')}</p>{example}
+{f'<p><a href="/spillledger/shared-places/?region={code}">Compare marine compensation incidents with federal sites by place</a>. Shared names alone cannot identify contamination from a vessel.</p>' if code in ('BC','NL','NS','NB','QC','ON','NU') else ''}
 <div class="regional-grid"><section><h2>Municipalities and areas</h2><p>The 12 most frequent place labels in this edition</p><ul>{choices('place','place',12)}</ul></section>
 <section><h2>Inventory status</h2><ul>{choices('status','status',10)}</ul><h2>Common custodians</h2><ul>{choices('owner','owner',7)}</ul></section></div>
 <p>These counts describe federal inventory entries, including suspected and closed sites. Provincial and private records can fall outside this inventory. A map point alone cannot establish exposure or a property boundary.</p>
@@ -69,4 +73,7 @@ def build_regions(stage):
         dest.mkdir(parents=True,exist_ok=True)
         (dest/'index.html').write_text(page,encoding='utf-8')
     (stage/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+u+'</loc></url>' for u in urls)+'</urlset>\n')
+    index=dict(retrieved=meta['retrieved'],firstFiscal=meta['firstFiscal'],lastFiscal=meta['lastFiscal'],
+               source=meta['sources'][0]['url'],places=places)
+    (stage/'data/places.json').write_text(json.dumps(index,ensure_ascii=False,separators=(',',':')))
     return ''.join(cards),''.join(regions)

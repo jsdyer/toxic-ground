@@ -42,3 +42,5 @@
  .sortlabel select {max-width:11rem}
 }
 @media(max-width:680px){.records{order:0}#recordlist{max-height:220px}}
+.marine-context{margin:1rem 0;padding:1rem;border-left:4px solid #35756b;background:var(--tint);overflow-wrap:anywhere}
+.marine-context h3{margin-top:0}

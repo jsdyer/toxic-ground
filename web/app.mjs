@@ -71,13 +71,40 @@ function frame(){
  else map.setView(config.center,config.zoom);
  gridMarkers();
 }
+// Load the public marine index once. No site ID is sent to filter it.
+const placeKey=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'").toLowerCase().trim().replace(/\s+/g,' ');
+let marineIndex;
+async function marineLinks(row,box){
+ if(!row.place || !['BC','NL','NS','NB','ON','QC','NU'].includes(row.group))return;
+ try {
+  marineIndex??=read('/spillledger/data/places.json');
+  const index=await marineIndex;
+  const key=placeKey(row.place);
+  const matches=index.incidents.filter(r=>r.region===row.group &&
+   (placeKey(r.place)===key || placeKey(r.place.split(',').at(-1))===key));
+  if(!matches.length)return;
+  const params=new URLSearchParams({region:row.group,place:row.place,site:row.id});
+  box.className='marine-context';
+  box.append(el('h3','Marine claims in the same area'),
+    el('p','Spill Ledger records compensation cases, including preventive responses. The place name alone cannot connect a case to this site, identify a contaminant source or reconcile spending.'),
+    link('Compare records for '+row.place+' →','/spillledger/shared-places/?'+params));
+  const list=el('ul');
+  for(const r of matches){
+   const li=el('li');
+   li.append(link(r.name+' · '+r.date,'/spillledger/?incident='+encodeURIComponent(r.key)+'#detail'),
+     document.createTextNode(' · '+r.place+(placeKey(r.place)===key?' (full place label)':' (last part of the location)')));
+   list.append(li);
+  }
+  box.append(list,el('small',index.report+' Fund report · checked '+index.retrieved+' UTC'));
+ } catch { /* The independent marine archive may be offline. Keep the site usable. */ }
+}
 function pick(row,move=true){
  selected=row;$('detail').replaceChildren();
  if(row){const d=$('detail');const h=el('h2',row.title);d.append(el('p',row.kind+' · '+row.status,'eyebrow'),h,el('p',[row.place,row.province].filter(Boolean).join(', '),'subtitle'));const actions=el('div',undefined,'record-actions');
   actions.append(link('Link to this site','./?region='+row.group+'&id='+encodeURIComponent(row.id)+'#detail'),link('Regional guide','./regions/'+row.group.toLowerCase()+'/'));
   if(row.place)actions.append(link('More in '+row.place,'./?region='+row.group+'&place='+encodeURIComponent(row.place)+'#filters'));
   actions.append(link('Federal source dataset',manifest.sources[0].url),link('Back to results','#list'));
-  d.append(actions);details(row,d);
+  const marine=el("div");d.append(actions,marine);void marineLinks(row,marine);details(row,d);
   if(move&&row.geo){map.setView(row.geo,Math.max(12,map.getZoom()));gridMarkers()}
  }else $('detail').append(el('p','No matching record.'));
  drawList();const u=new URL(location.href);if(row)u.searchParams.set('id',row.id);else u.searchParams.delete('id');for(const id of filters){const key=id==='query'?'q':id,val=$(id).value;if(val)u.searchParams.set(key,val);else u.searchParams.delete(key)}history.replaceState(null,'',u);

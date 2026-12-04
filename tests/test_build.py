@@ -26,6 +26,9 @@ class BuildTests(unittest.TestCase):
     def test_region_guides_and_sitemap(self):
         build(self.root)
         dist=self.root/'dist'
+        places=json.loads((dist/'data/places.json').read_text())
+        self.assertTrue(any(p['region']=='NS' and p['place']=='Lunenburg' and p['count']>0 for p in places['places']))
+        self.assertIn('/spillledger/shared-places/',(dist/'regions/ns/index.html').read_text())
         sitemap=(dist/'sitemap.xml').read_text()
         meta=json.loads((dist/'data/status.json').read_text())
         for code,stats in meta['regions'].items():

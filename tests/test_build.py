@@ -23,6 +23,19 @@ class BuildTests(unittest.TestCase):
         tool.update(changes)
         (self.root / "tool.json").write_text(json.dumps(tool))
 
+    def test_region_guides_and_sitemap(self):
+        build(self.root)
+        dist=self.root/'dist'
+        sitemap=(dist/'sitemap.xml').read_text()
+        meta=json.loads((dist/'data/status.json').read_text())
+        for code,stats in meta['regions'].items():
+            url='https://coolcode.ca/toxic-ground/regions/'+code.lower()+'/'
+            page=(dist/'regions'/code.lower()/'index.html').read_text()
+            self.assertIn(url,sitemap)
+            self.assertIn('rel="canonical" href="'+url+'"',page)
+            self.assertIn(stats['name'],page)
+            self.assertIn('region='+code,page)
+
     def test_build_is_scoped_to_web_and_escapes_metadata(self):
         (self.root / "private.txt").write_text("must not publish")
         self.edit(title='<img src=x onerror="bad()">')

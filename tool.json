@@ -1,14 +1,16 @@
 {
   "id": "toxic-ground",
   "title": "Toxic Ground",
-  "description": "Trace the investigation of a recorded site. Compare its contaminants, annual expenditures and highest completed management step across fiscal years.",
+  "description": "Explore federal contaminated sites across all ten provinces and three territories. Map records and compare reported spending, contaminants and cleanup steps by fiscal year.",
   "category": "places",
   "tags": [
     "environment",
     "contaminated sites",
     "expenditures",
-    "BC",
-    "Nova Scotia"
+    "Canada",
+    "remediation",
+    "groundwater",
+    "federal inventory"
   ],
   "icon": "layers",
   "url": "/toxic-ground/",
@@ -17,7 +19,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "The Federal Contaminated Sites Inventory reports site status, contaminants, fiscal expenditures and management steps in BC and Nova Scotia.",
+    "detail": "The Federal Contaminated Sites Inventory supplies records with a Canadian province or territory, including site status, contaminants, annual expenditures and management steps.",
     "cadence": "Weekly",
     "probes": [
       {

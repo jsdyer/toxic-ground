@@ -14,3 +14,18 @@ test('a gap, ambiguous year or changed step ends the series',()=>{
  assert.equal(stepStreak([['2025-2026','07'],['2025-2026','08']]),0);
  assert.equal(stepStreak([['2025-2026',''],['2024-2025','07']]),0);
 });
+
+import {annualTotals} from '../web/model.mjs';
+test('year bars combine organizations, keep missing values and show conflicting steps',()=>{
+ const result=annualTotals([
+  ['2021-2022','08',100,null,0,0,'A'],
+  ['2021-2022','07',0,250,0,0,'B'],
+  ['2019-2020','',null,null,null,null,'A'],
+  ['2018-2019','03',0,0,0,0,'A']
+ ]);
+ assert.deepEqual(result,[
+  {year:'2021-2022',steps:'08, 07',total:350,partial:true},
+  {year:'2019-2020',steps:'',total:null,partial:false},
+  {year:'2018-2019',steps:'03',total:0,partial:false}
+ ]);
+});

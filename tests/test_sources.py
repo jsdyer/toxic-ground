@@ -9,3 +9,14 @@ class SourceTests(unittest.TestCase):
     self.assertEqual(len(set(x['id'] for x in rows)),meta['count'])
     self.assertEqual(sum(bool(x['geo']) for x in rows),meta['mapped'])
     self.assertTrue(all(x['url'].startswith('https://') for x in meta['sources']))
+
+ def test_national_coverage(self):
+    meta=json.loads((ROOT/'data/status.json').read_text())
+    self.assertEqual(set(meta['groups']),set('AB BC MB NB NL NS NT NU ON PE QC SK YT'.split()))
+    self.assertEqual(len(meta['source_sha256']),64)
+    self.assertEqual(sum(r['count'] for r in meta['regions'].values()),meta['count'])
+    self.assertEqual(sum(r['mapped'] for r in meta['regions'].values()),meta['mapped'])
+    for code,stats in meta['regions'].items():
+        rows=json.loads(gzip.decompress((ROOT/'data'/(code+'.json.gz')).read_bytes()))
+        self.assertEqual(len(rows),stats['count'])
+        self.assertTrue(all(r['group']==code for r in rows))

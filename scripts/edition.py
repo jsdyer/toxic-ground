@@ -8,7 +8,13 @@ from urllib.request import Request, urlopen
 import gzip, json, os, zipfile, xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-PROVINCES = {'British Columbia':'BC', 'Nova Scotia':'NS'}
+PROVINCES = {
+    'Alberta':'AB', 'British Columbia':'BC', 'Manitoba':'MB',
+    'New Brunswick':'NB', 'Newfoundland and Labrador':'NL',
+    'Northwest Territories':'NT', 'Nova Scotia':'NS', 'Nunavut':'NU',
+    'Ontario':'ON', 'Prince Edward Island':'PE', 'Quebec':'QC',
+    'Saskatchewan':'SK', 'Yukon':'YT',
+}
 def source(url, name):
     cached = os.environ.get('COOLCODE_SOURCE_DIR')
     if cached:
@@ -43,6 +49,11 @@ def save(records,sources,extra=None):
     parts={}
     for r in records:parts.setdefault(r['group'],[]).append(r)
     status['groups']=sorted(parts)
+    status['regions']={
+        key:dict(name='Québec' if key=='QC' else rows[0]['province'],
+                 count=len(rows),mapped=sum(bool(r.get('geo')) for r in rows))
+        for key,rows in sorted(parts.items())
+    }
     with TemporaryDirectory(dir=directory) as temp:
         stage=Path(temp)
         for key,rows in parts.items():

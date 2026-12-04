@@ -2,17 +2,27 @@
 
 [Open Toxic Ground](https://coolcode.ca/toxic-ground/)
 
-Trace the investigation of a recorded site. Compare its contaminants, annual expenditures and highest completed management step across fiscal years.
+Explore federal inventory records across all ten provinces and three territories. Browse regional guides or [search all of Canada](https://coolcode.ca/toxic-ground/?region=all#filters).
 
 <!-- coolcode:guide -->
-Search Halifax for Willow Park (4327) - TEME North Site. Its fiscal rows let you compare remediation spending with the highest completed step. Use the federal site ID to revisit the same entry after a source update.
+Open Port Hope to see how spending changed while the reported management step stayed the same. At Giant Mine in Yellowknife, compare the recorded contaminants by medium. Choose a regional guide for local examples or search all of Canada. The annual chart combines reporting organizations and the table preserves their individual rows.
 <!-- /coolcode:guide -->
+
+## Coverage
+
+The December 4, 2026 federal source contained 24,433 entries. Of these, 24,277 named a Canadian province or territory and 23,464 of those had usable coordinates. The other 156 source entries lacked a recognized regional label. The collector does not infer one from coordinates. Live totals, the download hash and regional counts are in [the edition metadata](https://coolcode.ca/toxic-ground/data/status.json).
+
+This is a federal inventory. It includes suspected and closed sites and does not cover every contaminated property in Canada. A site point does not define a boundary or establish exposure. Counts by place or status describe the inventory and cannot establish relative risk.
+
+Every build generates a [regional guide for Ontario](https://coolcode.ca/toxic-ground/regions/on/) and equivalent pages for the other twelve regions. The guide links filter by the exact place, custodian or status supplied by the inventory. Place labels can include unorganized areas. The main map opens in Nova Scotia. All Canada loads all thirteen files on demand. [Port Hope](https://coolcode.ca/toxic-ground/?region=ON&id=00013280#detail) and [Giant Mine](https://coolcode.ca/toxic-ground/?region=NT&id=C1048001#detail) open individual fiscal histories.
 
 ## Using the records
 
 The unit is one federal site ID. Search names, municipalities, IDs, contaminants or media. The fiscal table preserves each reporting organization, its four total expenditure categories and its reported highest completed step. Amounts are reported CAD, summed across observations with at least one numeric value. The narrower FCSAP program funding columns are never added to these totals. Dashes denote missing fields. Site classification and inventory status are different fields. Use the consecutive-years filter to find the latest step repeated in five or more consecutive fiscal years. The count stops at a gap, missing step, conflicting steps in the same year, or a change. A repeat step is an annual observation and does not establish that work stopped. Search a property number to find linked DFRP parcels if available.
 
-Search, filter and download every matching record. Selecting a result exposes a shareable record URL. The local Natural Earth backdrop and zoomable point groups work from the deployed files. The optional street-map switch requests tiles from OpenStreetMap. Sources without coordinates still appear in the list and export.
+The spending chart sums available fields within each fiscal year in nominal CAD. An asterisk marks a partial year total with at least one blank amount. Missing fiscal years are omitted. Each chart uses its own scale. Compare values using the labels.
+
+Search, filter and download every matching record. The address includes filters and the selected ID. Use Link to this site for a direct record URL without the other filters. The local Natural Earth backdrop and zoomable point groups work from the deployed files. The optional street-map switch requests tiles from OpenStreetMap. Sources without coordinates still appear in the list and export.
 
 ## Sources and verification
 

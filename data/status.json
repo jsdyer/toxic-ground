@@ -1,7 +1,7 @@
 {
-  "retrieved": "2026-12-02",
-  "count": 6670,
-  "mapped": 6520,
+  "retrieved": "2026-12-04",
+  "count": 24277,
+  "mapped": 23464,
   "sources": [
     {
       "name": "Federal Contaminated Sites Inventory",
@@ -9,10 +9,92 @@
       "download": "https://map-carte.tbs-sct.gc.ca/fcsi-rscf/oddo/fcsi-rscf.zip"
     }
   ],
-  "firstFiscal": "1995-1996",
+  "firstFiscal": "1993-1994",
   "lastFiscal": "2025-2026",
+  "source_sha256": "f446deb3c04e7b85a9a56816034714e208e1ddcbcaed4fa7fea13c234b689b26",
+  "excluded": {
+    "No province or territory supplied": 156
+  },
   "groups": [
+    "AB",
     "BC",
-    "NS"
-  ]
+    "MB",
+    "NB",
+    "NL",
+    "NS",
+    "NT",
+    "NU",
+    "ON",
+    "PE",
+    "QC",
+    "SK",
+    "YT"
+  ],
+  "regions": {
+    "AB": {
+      "name": "Alberta",
+      "count": 1181,
+      "mapped": 1099
+    },
+    "BC": {
+      "name": "British Columbia",
+      "count": 4855,
+      "mapped": 4788
+    },
+    "MB": {
+      "name": "Manitoba",
+      "count": 1445,
+      "mapped": 1356
+    },
+    "NB": {
+      "name": "New Brunswick",
+      "count": 1054,
+      "mapped": 959
+    },
+    "NL": {
+      "name": "Newfoundland and Labrador",
+      "count": 2525,
+      "mapped": 2448
+    },
+    "NS": {
+      "name": "Nova Scotia",
+      "count": 1815,
+      "mapped": 1732
+    },
+    "NT": {
+      "name": "Northwest Territories",
+      "count": 1680,
+      "mapped": 1622
+    },
+    "NU": {
+      "name": "Nunavut",
+      "count": 808,
+      "mapped": 752
+    },
+    "ON": {
+      "name": "Ontario",
+      "count": 3999,
+      "mapped": 3925
+    },
+    "PE": {
+      "name": "Prince Edward Island",
+      "count": 322,
+      "mapped": 316
+    },
+    "QC": {
+      "name": "Québec",
+      "count": 2538,
+      "mapped": 2506
+    },
+    "SK": {
+      "name": "Saskatchewan",
+      "count": 1904,
+      "mapped": 1815
+    },
+    "YT": {
+      "name": "Yukon",
+      "count": 151,
+      "mapped": 146
+    }
+  }
 }

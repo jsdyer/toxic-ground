@@ -5,3 +5,40 @@
 .workspace>*,.panel,.scroller{min-width:0}.panel{overflow-wrap:anywhere}
 
 .sortlabel{display:flex;align-items:center;gap:.4rem}.sortlabel select{max-width:14rem}
+.examples,.regions,.regional-grid {display:grid;gap:.8rem}
+.examples {grid-template-columns:repeat(3,minmax(0,1fr));margin:1rem 0 1.5rem}
+.examples a {display:flex;flex-direction:column;gap:.7rem;padding:1.2rem;background:#fffef8;border:1px solid var(--line);border-top:4px solid var(--brand);text-decoration:none}
+.examples a:nth-child(2){border-top-color:var(--accent)}
+.examples a:hover,.regions a:hover {background:var(--tint)}
+.examples strong {flex:1;font:1.4rem/1.2 Georgia,serif;color:var(--ink)}
+.examples a>span:last-child {font-size:.87rem;text-decoration:underline}
+.regions {grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.45rem}
+.regions a {display:flex;justify-content:space-between;gap:.5rem;background:white;border:1px solid var(--line);padding:.5rem .7rem;text-decoration:none}
+.regions strong {font-variant-numeric:tabular-nums}
+.scope h2 {font-size:1.7rem}
+.filters {grid-template-columns:repeat(4,minmax(0,1fr));margin-top:1.5rem}
+.shortcuts,.record-actions {display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin:1rem 0;font-size:.88rem}
+.shortcuts button {border-radius:1rem;padding:.32rem .75rem}
+.record-actions {gap:.6rem 1.2rem}
+#detail,#filters {scroll-margin-top:1rem}
+.annual {margin:1rem 0;font-size:.86rem;font-variant-numeric:tabular-nums}
+.annual>div {display:grid;align-items:center;grid-template-columns:6rem minmax(0,1fr) 9.5rem 5rem;gap:.7rem;padding:.28rem 0;border-bottom:1px solid var(--line)}
+.annual>div>span:nth-child(3){text-align:right}
+.track {background:#e8ece4;display:block}
+.track span {display:block;height:.75rem;background:var(--brand)}
+.regional {max-width:65rem}
+.regional-grid {grid-template-columns:1fr 1fr;margin-top:1.5rem}
+.regional li {margin:.6rem 0}
+@media(max-width:780px){
+ .examples,.regional-grid {grid-template-columns:1fr}
+ .examples a {gap:.25rem;padding:.75rem 1rem}
+ .examples strong {font-size:1.15rem}
+ .filters {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .regions {grid-template-columns:1fr 1fr;font-size:.85rem}
+ .regions a {flex-direction:column;gap:0}
+ .annual>div {grid-template-columns:1fr 1fr;gap:.3rem}
+ .track {grid-row:2;grid-column:1}
+ .annual small {text-align:right}
+ .sortlabel select {max-width:11rem}
+}
+@media(max-width:680px){.records{order:0}#recordlist{max-height:220px}}

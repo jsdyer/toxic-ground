@@ -54,6 +54,26 @@ def main():
                 page.set_viewport_size({"width":390,"height":844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"))
+                page.locator('.examples a[href*="C1048001"]').click()
+                page.locator('#detail h2').filter(has_text='GIANT MINE').wait_for()
+                assert page.locator('.annual > div').count()>10
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                page.locator('.record-actions a').filter(has_text='Regional guide').click()
+                assert 'Northwest Territories' in page.locator('h1').inner_text()
+                page.get_by_role('link',name='Search across Canada').click()
+                page.locator('#shortcuts button').first.wait_for(timeout=60000)
+                assert page.locator('#region').input_value()=='all'
+                assert page.locator('#region option').count()==14
+                page.locator('#place').select_option('Port Hope')
+                page.locator('#medium').select_option('Soil')
+                page.locator('#order').select_option('spending')
+                page.locator('#detail h2').filter(has_text='Port Hope Area').wait_for()
+                assert 'place=Port+Hope' in page.url
+                page.reload()
+                page.locator('#detail h2').filter(has_text='Port Hope Area').wait_for(timeout=60000)
+                page.locator('#shortcuts').get_by_text('Missing coordinates').click()
+                assert '0 mapped' in page.locator('#count').inner_text()
+                assert page.locator('#recordlist button').count()>0
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: map, filters, record links, CSV and mobile layout")

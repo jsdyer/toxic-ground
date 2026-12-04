@@ -17,6 +17,29 @@ $('streets').onchange=()=>{if($('streets').checked){tiles.addTo(map);map.removeL
 let records=[], filtered=[],selected=null,start=0,manifest, generation=0;
 const defaultOrder=(a,b)=>a.title.localeCompare(b.title)||a.id.localeCompare(b.id);
 const perPage=24;
+const filters=['query','place','medium','kind','status','owner','extra','order'];
+function reveal(){
+ $('detail').focus({preventScroll:true});
+ $('detail').scrollIntoView({block:'start'});
+}
+function reset(){
+ for(const id of filters)$(id).value='';
+ selected=null;
+}
+function shortcut(label,values){
+ const b=el('button',label);
+ b.onclick=()=>{reset();for(const [k,v] of Object.entries(values))$(k).value=v;render();};
+ $('shortcuts').append(b);
+}
+function shortcuts(){
+ $('shortcuts').replaceChildren(el('strong','Start a new search here'));
+ const places=new Map();
+ for(const r of records)if(r.place)places.set(r.place,(places.get(r.place)||0)+1);
+ for(const [place,n] of [...places].sort((a,b)=>b[1]-a[1]).slice(0,3))shortcut(place+' · '+n,{place});
+ shortcut('Largest reported totals',{order:'spending',extra:'spending'});
+ shortcut('Same step for 5+ years',{extra:'same',order:'streak'});
+ if(records.some(r=>!r.geo))shortcut('Missing coordinates',{extra:'unknown'});
+}
 function options(id,list,first){
  const input=$(id);const current=input.value;
  input.replaceChildren(new Option(first,''),...Array.from(new Set(list.filter(Boolean))).sort((a,b)=>a.localeCompare(b)).map(x=>new Option(x,x)));
@@ -36,8 +59,8 @@ function gridMarkers(){
    if(cluster&&zoom<17){map.fitBounds(group.map(x=>x.geo),{padding:[40,40],maxZoom:zoom+3});return}
    if(cluster){
     const div=el('div');div.append(el('strong',group.length+' records here'));const box=el('div',undefined,'map-group');div.append(box);
-    for(const row of group){const b=el('button',row.title);b.onclick=()=>{map.closePopup();pick(row,false)};box.append(b)}marker.bindPopup(div).openPopup();
-   } else pick(first,false);
+    for(const row of group){const b=el('button',row.title);b.onclick=()=>{map.closePopup();pick(row,false);reveal()};box.append(b)}marker.bindPopup(div).openPopup();
+   } else {pick(first,false);reveal();}
   });
  }
 }
@@ -50,45 +73,60 @@ function frame(){
 }
 function pick(row,move=true){
  selected=row;$('detail').replaceChildren();
- if(row){const d=$('detail');const h=el('h2',row.title);d.append(el('p',row.kind+' · '+row.status,'eyebrow'),h,el('p',[row.place,row.province].filter(Boolean).join(', '),'subtitle'));details(row,d);
+ if(row){const d=$('detail');const h=el('h2',row.title);d.append(el('p',row.kind+' · '+row.status,'eyebrow'),h,el('p',[row.place,row.province].filter(Boolean).join(', '),'subtitle'));const actions=el('div',undefined,'record-actions');
+  actions.append(link('Link to this site','./?region='+row.group+'&id='+encodeURIComponent(row.id)+'#detail'),link('Regional guide','./regions/'+row.group.toLowerCase()+'/'));
+  if(row.place)actions.append(link('More in '+row.place,'./?region='+row.group+'&place='+encodeURIComponent(row.place)+'#filters'));
+  actions.append(link('Federal source dataset',manifest.sources[0].url),link('Back to results','#list'));
+  d.append(actions);details(row,d);
   if(move&&row.geo){map.setView(row.geo,Math.max(12,map.getZoom()));gridMarkers()}
  }else $('detail').append(el('p','No matching record.'));
- drawList();const u=new URL(location.href);if(row)u.searchParams.set('id',row.id);else u.searchParams.delete('id');for(const id of ['query','kind','status','owner','extra','order']){const key=id==='query'?'q':id,val=$(id).value;if(val)u.searchParams.set(key,val);else u.searchParams.delete(key)}history.replaceState(null,'',u);
+ drawList();const u=new URL(location.href);if(row)u.searchParams.set('id',row.id);else u.searchParams.delete('id');for(const id of filters){const key=id==='query'?'q':id,val=$(id).value;if(val)u.searchParams.set(key,val);else u.searchParams.delete(key)}history.replaceState(null,'',u);
 }
 function drawList(){
  const wrap=$('recordlist');wrap.replaceChildren();
  for(const row of filtered.slice(start,start+perPage)){
   const li=el('li'),btn=el('button');btn.type='button';btn.className=row.id===selected?.id?'active':'';
-  btn.setAttribute('aria-pressed',String(row.id===selected?.id));btn.append(el('strong',row.title),el('small',[row.place,row.province].filter(Boolean).join(' · ')));btn.onclick=()=>pick(row);li.append(btn);wrap.append(li)
+  btn.setAttribute('aria-pressed',String(row.id===selected?.id));btn.append(el('strong',row.title),el('small',[row.place,row.province].filter(Boolean).join(' · ')));btn.onclick=()=>{pick(row);reveal()};li.append(btn);wrap.append(li)
  }
  $('paging').textContent=filtered.length?(start+1)+'–'+Math.min(start+perPage,filtered.length)+' of '+filtered.length.toLocaleString('en-CA'):'0 results';
  $('prev').disabled=start===0;$('next').disabled=start+perPage>=filtered.length;
 }
 function render(fit=true,preferred){
  const old=selected?.id;
- filtered=selectRows(records,$('query').value,$('kind').value,$('status').value,$('owner').value,r=>qualifies(r,$('extra').value));
+ filtered=selectRows(records,$('query').value,$('kind').value,$('status').value,$('owner').value,r=>(!$('place').value||r.place===$('place').value)&&(!$('medium').value||r.media.some(pair=>pair[1]===$('medium').value))&&qualifies(r,$('extra').value));
  const order=sorts.find(x=>x[0]===$('order').value);
  if(order?.[2])filtered.sort((a,b)=>order[2](a,b)||defaultOrder(a,b));
  start=0;
  const choice=preferred?filtered.find(r=>r.id===preferred):filtered.find(r=>r.id===old)||filtered[0];
- if(choice&&preferred){start=Math.floor(filtered.indexOf(choice)/perPage)*perPage;}
+ if(choice){start=Math.floor(filtered.indexOf(choice)/perPage)*perPage;}
  $('count').textContent=filtered.length.toLocaleString('en-CA')+' matching records · '+filtered.filter(x=>x.geo).length.toLocaleString('en-CA')+' mapped';
- pick(choice,false);if(preferred&&!choice)$('detail').replaceChildren(el('h2','Record unavailable'),el('p','This record ID is absent from the selected region or current filters. Clear filters or select a listed record.'));if(fit)frame();
+ pick(choice,false);if(preferred&&!choice)$('detail').replaceChildren(el('h2','Record unavailable'),el('p','This record ID is absent from the selected region or current filters. Clear filters or select a listed record.'));if(fit)frame();if(preferred&&choice?.geo&&location.hash==='#detail')map.setView(choice.geo,12);$('export').disabled=!filtered.length;
 }
 async function read(file){const r=await fetch(file);if(!r.ok)throw Error('Record file failed');return r.json()}
 async function region(preferred, initial){
  const version=++generation; const g=$('region').value;
- const data=await read('./data/'+g+'.json');if(version!==generation)return;
+ $('count').textContent=g==='all'?'Loading all 13 regions…':'Loading regional records…';
+ $('export').disabled=true;
+ $('shortcuts').replaceChildren();
+ records=[];filtered=[];marks.clearLayers();$('recordlist').replaceChildren();$('detail').replaceChildren();
+ const groups=g==='all'?manifest.groups:[g];
+ let data;
+ try{data=(await Promise.all(groups.map(k=>read('./data/'+k+'.json')))).flat();}
+ catch(error){if(version===generation)throw error;return;}
+ if(version!==generation)return;
  records=data.map(r=>({...r,search:folded([r.title,r.province,r.place,r.address,r.id,r.property,r.kind,r.status,r.owner,...extraTerms(r)].join(' '))})).sort((a,b)=>a.title.localeCompare(b.title)||a.id.localeCompare(b.id));
+ options('place',records.map(r=>r.place),'Every place');
+ options('medium',records.flatMap(r=>r.media.map(pair=>pair[1])),'Every medium');
+ shortcuts();
  options('kind',records.map(r=>r.kind),config.allKind);options('owner',records.map(r=>r.owner),config.allOwner);options('status',records.map(r=>r.status),config.allStatus);
- if(initial)for(const k of ['kind','status','owner','extra','order']){const val=initial.get(k);if([...$(k).options].some(o=>o.value===val))$(k).value=val}
+ if(initial)for(const k of filters.slice(1)){const val=initial.get(k);if([...$(k).options].some(o=>o.value===val))$(k).value=val}
  const u=new URL(location.href);u.searchParams.set('region',g);history.replaceState(null,'',u);render(true,preferred);
 }
-function fail(){ $('count').textContent='The record file could not load. Reload this page to try again.'; }
-$('region').onchange=()=>{for(const id of ['query','kind','owner','status','extra'])$(id).value='';region().catch(fail)};
+function fail(){ records=[];render();$('count').textContent='The record file could not load. Reload this page to try again.'; }
+$('region').onchange=()=>{reset();region().catch(fail)};
 $('query').oninput=()=>render();
-for(const id of ['kind','status','owner','extra','order'])$(id).onchange=()=>render();
-$('clear').onclick=()=>{for(const id of ['query','kind','status','owner','extra','order'])$(id).value='';render()};
+for(const id of filters.slice(1))$(id).onchange=()=>{selected=null;render()};
+$('clear').onclick=()=>{reset();render()};
 $('prev').onclick=()=>{start=Math.max(0,start-perPage);drawList()};$('next').onclick=()=>{start+=perPage;drawList()};
 $('frame').onclick=frame;
 $('export').onclick=()=>{
@@ -98,13 +136,18 @@ $('export').onclick=()=>{
 async function startApp(){
  manifest=await read('./data/status.json');
  const qs=new URLSearchParams(location.search);
- for(const g of manifest.groups)$('region').add(new Option(config.groups[g]||g,g));
- $('region').value=manifest.groups.includes(qs.get('region'))?qs.get('region'):config.defaultGroup;
+ $('region').add(new Option('All Canada','all'));
+ for(const g of manifest.groups)$('region').add(new Option(manifest.regions[g].name,g));
+ $('region').value=['all',...manifest.groups].includes(qs.get('region'))?qs.get('region'):config.defaultGroup;
  $('order').replaceChildren(...sorts.map(([v,l])=>new Option(l,v)));
  $('extra').replaceChildren(...config.extras.map(([v,l])=>new Option(l,v)));
- $('retrieved').textContent='Retrieved '+manifest.retrieved+' · '+manifest.count.toLocaleString('en-CA')+' records in this edition';
- for(const s of manifest.sources)$('sources').append(link(s.name,s.url));
+ $('retrieved').textContent='Retrieved '+manifest.retrieved+' · '+manifest.count.toLocaleString('en-CA')+' federal sites · '+manifest.mapped.toLocaleString('en-CA')+' mapped · fiscal records from '+manifest.firstFiscal+' to '+manifest.lastFiscal;
+ const excluded=Object.values(manifest.excluded||{}).reduce((n,v)=>n+v,0);
+ $('coverage').textContent=excluded.toLocaleString('en-CA')+' source records without a recognized Canadian province or territory are outside this selection. Sites without coordinates still appear in the list and CSV.';
+ for(const s of manifest.sources)$('sources').append(link(s.name,s.url),link('Download the official inventory (ZIP)',s.download));
  $('query').value=qs.has('q')?qs.get('q'):(qs.has('id')?'':config.defaultQuery);
- await region(qs.get('id'),qs);
+ await region(qs.get('id')||(!qs.size?'38433001':null),qs);
+ if(location.hash==='#detail')reveal();
+ else if(location.hash==='#filters')$('filters').scrollIntoView();
 }
 startApp().catch(fail);

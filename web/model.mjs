@@ -30,3 +30,19 @@ export function stepStreak(rows){
   for(;steps.get(year)?.size===1&&steps.get(year).has(code);year--)count++;
   return count;
 }
+
+// Combine organizations within a fiscal year. Keep an entirely blank year distinct from zero.
+export function annualTotals(rows) {
+  const groups=new Map();
+  for (const [year,step,...fields] of rows) {
+    if (!year) continue;
+    if (!groups.has(year)) groups.set(year,{year,steps:new Set(),amounts:[]});
+    const group=groups.get(year);
+    if(step) group.steps.add(step);
+    group.amounts.push(...fields.slice(0,4));
+  }
+  return [...groups.values()].sort((a,b)=>b.year.localeCompare(a.year)).map(g=>({
+    year:g.year,steps:[...g.steps].join(', '),total:knownSum(g.amounts),
+    partial:g.amounts.some(x=>!Number.isFinite(x))&&g.amounts.some(Number.isFinite)
+  }));
+}

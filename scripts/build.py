@@ -53,8 +53,10 @@ def build(root=ROOT):
         shutil.copytree(web, stage)
         from edition import expand
         expand(root / "data", stage)
+        from regions import build_regions
+        examples,regions=build_regions(stage)
         index = stage / "index.html"
-        page = index.read_text(encoding="utf-8")
+        page = index.read_text(encoding="utf-8").replace("{{EXAMPLES}}",examples).replace("{{REGIONS}}",regions)
         for token, key in {"TITLE": "title", "DESCRIPTION": "description", "TOOL_ID": "id", "SOURCE_URL": "source"}.items():
             placeholder = "{{" + token + "}}"
             if placeholder not in page:

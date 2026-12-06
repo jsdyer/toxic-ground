@@ -44,3 +44,24 @@
 @media(max-width:680px){.records{order:0}#recordlist{max-height:220px}}
 .marine-context{margin:1rem 0;padding:1rem;border-left:4px solid #35756b;background:var(--tint);overflow-wrap:anywhere}
 .marine-context h3{margin-top:0}
+
+/* Soil layers and a location pin identify the inventory on regional pages too. */
+:root{--ink:#203434;--ground:#f7f4ec;--brand:#20534d;--accent:#984222;--tint:#eceade}
+header{background:#203838;color:#fff8e7;border-bottom:5px solid #dc8054}
+header nav{border-color:#55706c;padding-block:.65rem}
+header a{color:#ffda94}
+header .mast{position:relative;padding-block:1rem;padding-left:calc(clamp(1rem,4vw,4rem) + var(--badge) + 1rem);--badge:clamp(4rem,9vw,7.5rem)}
+header .mast:before{content:"";position:absolute;left:clamp(1rem,4vw,4rem);top:1rem;width:var(--badge);height:var(--badge);background:url(strata.svg) center/contain no-repeat}
+header .mast p:first-child{color:#ffce79;text-transform:uppercase}
+header .mast h1{font-size:clamp(2.2rem,5vw,4.2rem);margin:.08em 0}
+#retrieved{margin:.1rem 0;color:var(--muted);font-size:.9rem}
+#retrieved+.record-actions a:first-child{background:var(--brand);color:white;padding:.52rem .9rem;border-radius:.25rem;font-weight:650}
+.regions a:hover,.regions a:focus-visible{border-color:var(--brand)}
+@media(max-width:40rem){
+ header .mast{padding-left:clamp(1rem,4vw,4rem)}
+ header .mast:before{top:1.1rem;width:3.5rem;height:3.5rem}
+ header .mast p:first-child,header .mast h1{margin-left:4rem}
+ header .mast p:first-child{font-size:.67rem;margin-top:.12rem}
+ header .mast h1{font-size:clamp(1.65rem,7.6vw,2.35rem);min-height:2rem}
+ header .mast p:last-child{font-size:.94rem;margin-top:.8rem}
+}

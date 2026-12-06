@@ -58,7 +58,7 @@ def build_regions(stage):
         page=f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{h(title)} · Toxic Ground</title><meta name="description" content="{h(description)}"><link rel="canonical" href="{url}">
 <meta property="og:title" content="{h(title)}"><meta property="og:description" content="{h(description)}"><meta property="og:url" content="{url}">
-<link rel="stylesheet" href="../../style.css"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
+<link rel="stylesheet" href="../../style.css"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script><link rel="icon" href="../../strata.svg"><meta name="theme-color" content="#203838"></head>
 <body data-tool-id="toxic-ground"><header><nav><a href="../../">All provinces and territories</a><a href="/">CoolCode</a></nav>
 <div class="mast"><p>TOXIC GROUND / FEDERAL INVENTORY</p><h1>{h(title)}</h1><p>{h(description)}</p></div></header>
 <main class="regional"><p>Retrieved {meta['retrieved']} · {stats['mapped']:,} with coordinates · {len(rows)-stats['mapped']:,} without coordinates</p>

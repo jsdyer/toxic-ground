@@ -20,6 +20,8 @@ Every build generates a [regional guide for Ontario](https://coolcode.ca/toxic-g
 
 ## Using the records
 
+A Federal Property Atlas lookup compares the published province or territory and all five digits of the federal property number. Short values and the all-zero placeholder remain visible without guessing a number. Historical inventory entries can outlast their listing in the current property directory.
+
 The unit is one federal site ID. Search names, municipalities, IDs, contaminants or media. The fiscal table preserves each reporting organization, its four total expenditure categories and its reported highest completed step. Amounts are reported CAD, summed across observations with at least one numeric value. The narrower FCSAP program funding columns are never added to these totals. Dashes denote missing fields. Site classification and inventory status are different fields. Use the consecutive-years filter to find the latest step repeated in five or more consecutive fiscal years. The count stops at a gap, missing step, conflicting steps in the same year, or a change. A repeat step is an annual observation and does not establish that work stopped. Search a property number to find linked DFRP parcels if available.
 
 The spending chart sums available fields within each fiscal year in nominal CAD. An asterisk marks a partial year total with at least one blank amount. Missing fiscal years are omitted. Each chart uses its own scale. Compare values using the labels.

@@ -19,6 +19,10 @@ export function qualifies(r,k){
  return k!=='unknown'||!r.geo;
 }
 export const extraTerms=r=>[...r.media.flat(),...r.strategy];
+export function propertyLink({group,property}){
+ if(!/^\d{5}$/.test(property)||property==='00000')return null;
+ return 'https://coolcode.ca/federal-property-atlas/compare/?'+new URLSearchParams({region:group,property})+'#results';
+}
 export function details(r,d){
  facts(d,[['Federal site ID',r.id],['Custodian',r.owner],['Record modified',r.updated],['Reported expenditures across fiscal records',amount(total(r))],['Consecutive fiscal years reporting the latest step',stepStreak(r.years)||'Unavailable'],['Management strategies',r.strategy.join(' · ')]]);
  if(r.description)d.append(node('p',r.description));
@@ -39,7 +43,11 @@ export function details(r,d){
   if(annual.some(y=>y.partial))d.append(node('small','* At least one spending field was blank. The total includes the available figures.'));
  }
  tabular(d,'Fiscal history',['Fiscal year','Highest completed step','Assessment','Remediation','Care & maintenance','Monitoring','Reporting org.'],r.years.map(y=>[y[0],y[1]?(y[1]+' '+(stepLabels[Number(y[1])]||'')):'—',...y.slice(2,6).map(amount),y[6]]));
- if(r.property)href(d,'Find property '+r.property+' in Federal Property Atlas','https://coolcode.ca/federal-property-atlas/?region='+r.group+'&q='+encodeURIComponent(r.property));
+ const url=propertyLink(r);
+ if(url){
+  href(d,'Look up property '+r.property+' in Federal Property Atlas',url);
+  d.append(node('small','Older site records may have no matching parcel in the current directory.'));
+ }else if(r.property)d.append(node('p','The inventory gives '+r.property+' as the property number. This value cannot identify a directory parcel.'));
  href(d,'Read the federal ten-step framework','https://www.canada.ca/en/environment-climate-change/services/federal-contaminated-sites/publications/decision-making-framework-version-4-1.html');
 }
 export const columns=()=>[...primaryColumns,['Property number',r=>r.property],['Fiscal rows',r=>r.years.length],['Reported expenditures CAD',r=>{const v=total(r);return v===null?'':(v/100).toFixed(2)}],['Source record modified',r=>r.updated]];

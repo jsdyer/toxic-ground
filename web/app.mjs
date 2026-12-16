@@ -1,5 +1,5 @@
 import {folded,selectRows,quote} from './model.mjs';
-import {config, details, columns, qualifies, extraTerms, sorts} from './project.mjs';
+import {config, details, columns, qualifies, extraTerms, sorts} from './project.mjs?v=property-match';
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const v=document.createElement(tag);if(text!==undefined)v.textContent=text;if(cls)v.className=cls;return v};
 export {el};

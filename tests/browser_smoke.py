@@ -80,6 +80,8 @@ def main():
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/?region=NS&id=00012632#detail")
                 page.locator('.marine-context').wait_for()
                 assert 'Test vessel' in page.locator('.marine-context').inner_text()
+                url = page.locator('#detail a[href*="federal-property-atlas"]').get_attribute('href')
+                assert url.endswith('/compare/?region=NS&property=02672#results')
                 assert 'site=00012632' in page.locator('.marine-context a').first.get_attribute('href')
                 assert not errors, errors
                 browser.close()

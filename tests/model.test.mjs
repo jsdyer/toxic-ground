@@ -29,3 +29,9 @@ test('year bars combine organizations, keep missing values and show conflicting 
   {year:'2018-2019',steps:'03',total:0,partial:false}
  ]);
 });
+
+import {propertyLink} from '../web/project.mjs';
+test('use a full regional property key instead of free text',()=>{
+ assert.equal(propertyLink({group:'NS',property:'02366'}),'https://coolcode.ca/federal-property-atlas/compare/?region=NS&property=02366#results');
+ for(const property of ['','0','7411','00000','A0161','001234'])assert.equal(propertyLink({group:'NS',property}),null);
+});

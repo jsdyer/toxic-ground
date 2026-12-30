@@ -32,6 +32,9 @@ def main():
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
                 page.wait_for_selector("#recordlist button")
                 assert page.locator(".leaflet-container").count() == 1
+                assert page.locator("#query").bounding_box()["y"]<320
+                assert not page.is_visible("#order")
+                page.locator("#refine summary").click()
                 page.locator("#order").select_option(index=1)
                 assert page.locator("#recordlist button").count()>0
                 page.locator("#query").fill("zzzz-no-such-match")
@@ -64,6 +67,7 @@ def main():
                 page.locator('#shortcuts button').first.wait_for(timeout=60000)
                 assert page.locator('#region').input_value()=='all'
                 assert page.locator('#region option').count()==14
+                page.locator('#refine summary').click()
                 page.locator('#place').select_option('Port Hope')
                 page.locator('#medium').select_option('Soil')
                 page.locator('#order').select_option('spending')
@@ -83,6 +87,24 @@ def main():
                 url = page.locator('#detail a[href*="federal-property-atlas"]').get_attribute('href')
                 assert url.endswith('/compare/?region=NS&property=02672#results')
                 assert 'site=00012632' in page.locator('.marine-context a').first.get_attribute('href')
+                assert '15,972.36' in page.inner_text('#detail .spending')
+                assert page.is_visible('#detail .eyebrow')
+                for width in (320,390,1280):
+                    page.set_viewport_size({"width":width,"height":844})
+                    page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
+                    page.wait_for_selector('#recordlist button')
+                    page.fill('#query','00012632')
+                    assert page.locator('#detail .spending').bounding_box()['y'] < 740
+                    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                    page.press('#query','Enter')
+                    assert page.evaluate("document.activeElement.id==='detail'")
+                    page.locator('#detail details summary').last.click()
+                    assert page.is_visible('#detail details[open] table')
+                    page.get_by_role('link',name='Regional guide').click()
+                    page.fill('form input[name=q]','00012632')
+                    page.press('form input[name=q]','Enter')
+                    page.wait_for_selector('#detail .spending')
+                    assert '00012632' in page.url and 'RAILWAY WHARF' in page.inner_text('#detail h2')
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: map, filters, record links, CSV and mobile layout")

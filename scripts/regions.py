@@ -58,10 +58,16 @@ def build_regions(stage):
         page=f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{h(title)} · Toxic Ground</title><meta name="description" content="{h(description)}"><link rel="canonical" href="{url}">
 <meta property="og:title" content="{h(title)}"><meta property="og:description" content="{h(description)}"><meta property="og:url" content="{url}">
-<link rel="stylesheet" href="../../style.css"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script><link rel="icon" href="../../strata.svg"><meta name="theme-color" content="#203838"></head>
+<link rel="stylesheet" href="../../style.css?v=sites2"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script><link rel="icon" href="../../strata.svg"><meta name="theme-color" content="#203838"></head>
 <body data-tool-id="toxic-ground"><header><nav><a href="../../">All provinces and territories</a><a href="/">CoolCode</a></nav>
-<div class="mast"><p>TOXIC GROUND / FEDERAL INVENTORY</p><h1>{h(title)}</h1><p>{h(description)}</p></div></header>
-<main class="regional"><p>Retrieved {meta['retrieved']} · {stats['mapped']:,} with coordinates · {len(rows)-stats['mapped']:,} without coordinates</p>
+<div class="mast"><p>Federal contaminated sites</p><h1>{h(name)}</h1></div></header>
+<main class="regional">
+<p><strong>{len(rows):,} sites</strong> · {stats['mapped']:,} mapped · {len(rows)-stats['mapped']:,} without coordinates</p>
+<form class="find" action="../../#filters" method="get">
+<input type="hidden" name="region" value="{code}">
+<label>Search {h(name)}<input type="search" name="q" placeholder="Place, contaminant or site ID"></label>
+<button>Find</button></form>
+<p class="hint">Retrieved {meta['retrieved']} · Includes suspected and closed sites. A site record alone cannot establish exposure.</p>
 <p>{explore('Open the '+name+' map and full list')} · {explore('Browse long reporting histories',extra='trend')} · {explore('Sort by reported spending',order='spending')}</p>{example}
 {f'<p><a href="/spillledger/shared-places/?region={code}">Compare marine compensation incidents with federal sites by place</a>. Shared names alone cannot identify contamination from a vessel.</p>' if code in ('BC','NL','NS','NB','QC','ON','NU') else ''}
 <div class="regional-grid"><section><h2>Municipalities and areas</h2><p>The 12 most frequent place labels in this edition</p><ul>{choices('place','place',12)}</ul></section>

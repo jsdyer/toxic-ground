@@ -65,3 +65,49 @@ header .mast h1{font-size:clamp(2.2rem,5vw,4.2rem);margin:.08em 0}
  header .mast h1{font-size:clamp(1.65rem,7.6vw,2.35rem);min-height:2rem}
  header .mast p:last-child{font-size:.94rem;margin-top:.8rem}
 }
+
+/* Keep the soil illustration alongside the lookup. */
+header .mast{--badge:3.55rem;min-height:5.1rem;padding-block:.83rem}
+header .mast:before{top:.8rem}
+header .mast h1{font-size:clamp(1.58rem,3vw,2rem);letter-spacing:-.035em}
+header .mast p:first-child{margin-block:0;font-size:.68rem;line-height:1.35}
+.find{display:grid;gap:.55rem;grid-template-columns:minmax(10rem,1fr) 2.5fr auto;align-items:end}
+.find button{background:var(--brand);color:white;font-weight:700;padding-inline:1.3rem}
+.find button:hover:not(:disabled){background:#163532}
+.find input,.find select,.find button{min-height:44px;font-size:1rem;width:100%}
+.regional .find{grid-template-columns:1fr auto}
+.regional h2,#detail h2{font-size:clamp(1.26rem,2vw,1.65rem);line-height:1.2}
+.filter-line{display:flex;align-items:baseline;gap:.35rem .85rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:.32rem 0}
+#refine{margin:0;font-size:.9rem}
+#refine summary{padding:.5rem 0}
+#refine[open]{width:100%}
+.filters{margin:.15rem 0 .5rem;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr))}
+#active{font-weight:400;overflow-wrap:anywhere}
+.tools{margin-left:auto;font-size:.87rem;gap:.9rem}
+.tools button{padding:.4rem 0;border:0;background:transparent;text-decoration:underline;text-underline-offset:.17em;color:var(--brand)}
+#count{font-weight:650;font-size:.92rem;margin:.55rem 0 .15rem}
+.notice{font-size:.82rem;line-height:1.4;margin:.2rem 0 .8rem;color:var(--muted)}
+.focus-area{display:flex;flex-direction:column;gap:.85rem}
+#detail{margin:0;overflow-wrap:anywhere}
+.workspace:not(.selected) .map-panel{order:-1}
+#detail .eyebrow{letter-spacing:.01em;margin:0}
+#detail .record-actions{font-size:.84rem;gap:.45rem .85rem}
+#detail .record-actions a:first-child{padding:.5rem .65rem;background:var(--brand);color:white;border-radius:4px}
+#detail .hint{margin:.2rem 0}
+#detail details{margin:.8rem 0}
+.spending{margin:.65rem 0 .35rem;background:var(--tint);border-left:4px solid var(--accent);display:grid;padding:.55rem .78rem;font-size:.88rem}
+.spending strong{font-size:1.28rem}
+.list-status{font-weight:650;color:var(--brand);margin-top:.15rem}
+footer{padding:0 clamp(1rem,4vw,4rem)}
+@media(max-width:680px){
+ .find{grid-template-columns:minmax(0,1fr) auto}
+ .find label:has(#region){grid-column:1/-1;display:flex;align-items:center;gap:.7rem}
+ .find button{padding-inline:.8rem}
+ .workspace.selected .records{order:2}
+ .workspace.selected .focus-area{display:contents}
+ .workspace.selected .map-panel{order:3}
+ .tools{gap:.65rem}
+ #refine,.tools{font-size:.83rem}
+ #recordlist{max-height:310px}
+ .panel{padding:.78rem}
+}
